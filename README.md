@@ -6,21 +6,13 @@ We open the simulation, benchmark, and aircraft-abstraction layer so pilots, res
 
 We keep production flight cognition, AEWM, real flight data, and certified deployment closed.
 
-## Open Layer
+## Layers
 
 - Rig / vehicle-abstraction spec
 - Fixed-wing autonomy scenarios
 - Simulation-first benchmark
 - Safety evaluation tools
 - Documentation and contribution guides
-
-## Closed Layer
-
-- Flymind Core
-- AEWM flight-data world model
-- Real flight data pipeline
-- Certification stack
-- Production autonomy deployment
 
 ## Repositories
 
