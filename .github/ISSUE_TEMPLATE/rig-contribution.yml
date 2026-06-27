@@ -1,0 +1,51 @@
+name: "Rig contribution"
+description: "Add or improve an aircraft rig / vehicle-abstraction contribution."
+title: "[rig] "
+labels: ["type:rig", "area:rig-spec", "status:needs-triage", "scope:open-layer"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A rig is a vehicle-specific description of an airframe for simulation and evaluation. Use public sources, cite numeric values, and do not include proprietary or operational data.
+  - type: input
+    id: airframe
+    attributes:
+      label: Airframe
+      placeholder: "e.g. Cessna 182"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - fixed-wing-single
+        - fixed-wing-twin
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: panel
+    attributes:
+      label: Instrument panel
+      description: Six-pack steam gauges, glass panel, or mixed panel.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Public sources
+      description: Cite sources for envelope, instruments, or control values. Use facts and numbers; do not paste copyrighted text verbatim.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Checklist
+      options:
+        - label: Numbers come from public sources and are cited.
+          required: true
+        - label: No proprietary or operational data is included.
+          required: true
+        - label: This is simulation/evaluation support, not certified flight-control software.
+          required: true

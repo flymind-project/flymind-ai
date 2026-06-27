@@ -1,0 +1,45 @@
+name: "Benchmark submission"
+description: "Submit results for a future Flymind benchmark task."
+title: "[submission] "
+labels: ["type:benchmark", "status:needs-triage", "scope:open-layer"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit results, not data. A benchmark PR should contain predictions, metrics, and a model card. Do not upload raw audio, video, private datasets, or PII.
+  - type: dropdown
+    id: task
+    attributes:
+      label: Task
+      options:
+        - asr-atc
+        - instrument-read
+        - forecast-10min
+        - other
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model or approach
+      placeholder: "e.g. ASR baseline with documented preprocessing"
+    validations:
+      required: true
+  - type: textarea
+    id: modelcard
+    attributes:
+      label: Model card
+      description: Model, checkpoint, preprocessing, hardware, metrics, and reproduction command.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Checklist
+      options:
+        - label: My submission is results only, with no raw data.
+          required: true
+        - label: Reproduction is documented and deterministic.
+          required: true
+        - label: Any data I used is openly licensed or public and cited.
+          required: true

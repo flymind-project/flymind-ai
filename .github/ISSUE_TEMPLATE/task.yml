@@ -1,0 +1,68 @@
+name: "Task"
+description: "A concrete, scoped piece of open-layer work."
+title: "[task] "
+labels: ["type:task", "status:needs-triage", "scope:open-layer"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing a task. Keep it scoped and assignable. If this needs Flymind Core, AEWM, proprietary flight data, or certification assets, it does not belong in a public issue.
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why this matters and how it connects to Flymind AI.
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: Task
+      description: What exactly should be done.
+    validations:
+      required: true
+  - type: textarea
+    id: deliverables
+    attributes:
+      label: Deliverables
+      description: Files or artifacts produced.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Difficulty
+      options:
+        - beginner
+        - intermediate
+        - advanced
+    validations:
+      required: true
+  - type: input
+    id: skills
+    attributes:
+      label: Skills
+      placeholder: "e.g. Python, JSON Schema, ASR evaluation"
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Link papers, datasets, packages, or prior art. Please use real, checkable references.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This stays in the open layer.
+          required: true
+        - label: I have read CONTRIBUTING.md, including the data and safety rules.
+          required: true

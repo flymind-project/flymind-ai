@@ -1,0 +1,48 @@
+name: "Scenario contribution"
+description: "Add a realistic fixed-wing decision scenario."
+title: "[scenario] "
+labels: ["type:scenario", "area:scenarios", "status:needs-triage", "scope:open-layer"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A scenario is a structured flight situation with a non-trivial decision point. Use public weather, airport, terrain, and NOTAM data only. Anonymize anything that could identify a real flight, pilot, or operator.
+  - type: input
+    id: title
+    attributes:
+      label: Scenario in one line
+      placeholder: "e.g. Coastal stratus advancing near a departure airport"
+    validations:
+      required: true
+  - type: textarea
+    id: conditions
+    attributes:
+      label: Conditions
+      description: METAR, TAF, NOTAM, terrain, traffic, or other public data that define the situation.
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: Decision point
+      description: The actual question a pilot or advisor must answer.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference answer and rationale
+      description: The recommended answer and why, citing specific public fields or facts.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Checklist
+      options:
+        - label: Public data only; no PII or proprietary information.
+          required: true
+        - label: Advise-only framing; no control or navigation claim.
+          required: true
+        - label: I will validate against the schema once a schema exists.
+          required: true
