@@ -1,29 +1,60 @@
-# Flymind AI Roadmap
+# FLAI AI Layer Roadmap
 
 This document turns the community-kit notes into a realistic roadmap for the current `flymind-project/flymind-ai` repository.
 
 ## Current GitHub Shape
 
-As of this update, the public GitHub account has `flymind-ai` as the active public repository. The specialized repositories below are planned open-layer surfaces, not current dependencies.
+As of this update, `flymind-ai` is the active public AI-layer repository. The specialized repositories below are planned open-layer surfaces, not current dependencies.
+
+For now, starter implementations live inside this repo:
+
+- `rig-spec/` for the Rig schema, validator, template, and Cessna 182 example.
+- `benchmarks/asr-atc/` for the starter ASR/ATC task and scorer.
 
 ## Planned Open Repositories
 
 | Repository | What it is | Open to contributors |
 | --- | --- | --- |
-| `flymind-ai` | Project hub, community files, roadmap, early examples | Yes |
-| `flymind-rig-spec` | Rig / vehicle-abstraction spec and reference rigs | Planned |
-| `flymind-scenarios` | Open scenario library for fixed-wing decision cases | Planned |
-| `flymind-benchmark` | Benchmark tasks, scorers, leaderboard, result submissions | Planned |
-| `flymind-docs` | Documentation site and tutorials | Planned |
+| `flymind-ai` | AI-layer hub, community files, roadmap, early examples, starter benchmark/spec code | Yes |
+| `flai-rig-spec` | Rig / vehicle-abstraction spec and reference rigs | Planned |
+| `flai-scenarios` | Open scenario library for fixed-wing decision cases | Planned |
+| `flai-benchmark` | Benchmark tasks, scorers, leaderboard, result submissions | Planned |
+| `flai-docs` | Documentation site and tutorials | Planned |
 
-Private repositories, if created, should remain outside the public contribution surface: Flymind Core, AEWM, real flight data, certification assets, and production deployment.
+Private repositories, if created, should remain outside the public contribution surface: production flight cognition, AEWM, real flight data, certification assets, and production deployment.
 
-## Suggested Directory Shape
-
-### `flymind-rig-spec`
+## Current In-Repo Directory Shape
 
 ```text
-flymind-rig-spec/
+flymind-ai/
+|-- benchmarks/
+|   `-- asr-atc/
+|       |-- README.md
+|       |-- score.py
+|       |-- task.yaml
+|       `-- sample/
+|           |-- pred.json
+|           `-- ref.json
+|-- rig-spec/
+|   |-- README.md
+|   |-- requirements.txt
+|   |-- validate.py
+|   |-- spec/
+|   |   |-- rig.schema.json
+|   |   `-- SPEC.md
+|   `-- rigs/
+|       |-- _TEMPLATE/rig.yaml
+|       `-- cessna-182/rig.yaml
+`-- examples/
+    `-- framework_sample.py
+```
+
+## Suggested Future Repo Shape
+
+### `flai-rig-spec`
+
+```text
+flai-rig-spec/
 |-- spec/
 |   |-- rig.schema.json
 |   `-- SPEC.md
@@ -34,10 +65,10 @@ flymind-rig-spec/
 `-- README.md
 ```
 
-### `flymind-scenarios`
+### `flai-scenarios`
 
 ```text
-flymind-scenarios/
+flai-scenarios/
 |-- schema/scenario.schema.json
 |-- scenarios/
 |   |-- _TEMPLATE/
@@ -46,10 +77,10 @@ flymind-scenarios/
 `-- README.md
 ```
 
-### `flymind-benchmark`
+### `flai-benchmark`
 
 ```text
-flymind-benchmark/
+flai-benchmark/
 |-- tasks/
 |   |-- asr-atc/
 |   |-- instrument-read/
@@ -61,10 +92,10 @@ flymind-benchmark/
 `-- README.md
 ```
 
-### `flymind-docs`
+### `flai-docs`
 
 ```text
-flymind-docs/
+flai-docs/
 |-- docs/
 |   |-- index.md
 |   |-- getting-started.md
@@ -83,14 +114,14 @@ Dates are targets. Exit criteria matter more than calendar dates.
 
 - Install community files, issue forms, labels, and contribution rules.
 - Publish a clear open/closed boundary.
-- Define the first rig-spec schema draft.
-- Add a validator path for future rig and scenario files.
-- Exit: an outside developer can understand what exists, what is planned, and how to contribute without guessing.
+- Add the first rig-spec schema draft and validator.
+- Add one benchmark task with a tiny public sample and deterministic scorer.
+- Exit: an outside developer can clone `flymind-ai`, run the sample scorer, validate the sample rig, and understand what exists versus what is planned.
 
 ### M1: First Open Tasks
 
-- Add one reproducible benchmark task with a tiny public sample.
-- Add deterministic scoring and a documented submission format.
+- Harden the `asr-atc` benchmark task with documented normalization and tests.
+- Add a documented submission format and model-card template.
 - Add initial scenario schema and seed scenarios.
 - Exit: at least one external result submission can be validated and reviewed.
 

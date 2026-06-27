@@ -6,12 +6,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for proposing a task. Keep it scoped and assignable. If this needs Flymind Core, AEWM, proprietary flight data, or certification assets, it does not belong in a public issue.
+        Thanks for proposing a task. Keep it scoped and assignable. If this needs production flight-cognition code, AEWM, proprietary flight data, or certification assets, it does not belong in a public issue.
   - type: textarea
     id: context
     attributes:
       label: Context
-      description: Why this matters and how it connects to Flymind AI.
+      description: Why this matters and how it connects to FLAI.
     validations:
       required: true
   - type: textarea

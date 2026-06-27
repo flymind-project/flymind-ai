@@ -1,0 +1,29 @@
+[
+  {
+    "id": "dev-001",
+    "text": "skyhawk five four six tango papa cleared for takeoff runway three one right wind two seven zero at eight",
+    "entities": {
+      "callsign": ["skyhawk five four six tango papa"],
+      "command": ["cleared for takeoff"],
+      "value": ["runway three one right", "wind two seven zero at eight"]
+    }
+  },
+  {
+    "id": "dev-002",
+    "text": "lufthansa nine tango papa contact praha radar one two zero decimal two seven five good day",
+    "entities": {
+      "callsign": ["lufthansa nine tango papa"],
+      "command": ["contact praha radar"],
+      "value": ["one two zero decimal two seven five"]
+    }
+  },
+  {
+    "id": "dev-003",
+    "text": "cessna two six four mike hold short runway two eight right",
+    "entities": {
+      "callsign": ["cessna two six four mike"],
+      "command": ["hold short runway two eight right"],
+      "value": ["runway two eight right"]
+    }
+  }
+]
