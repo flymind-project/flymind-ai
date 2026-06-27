@@ -1,34 +1,36 @@
-# Flymind AI
+# FLAI AI Layer
 
-Flymind AI is the public development hub for Flymind's open fixed-wing autonomy infrastructure.
+`flymind-ai` is the public AI-layer repository for FLAI, an open fixed-wing autonomy infrastructure project.
 
-The open layer is for simulation, benchmarks, aircraft abstraction, safety evaluation, documentation, and contribution workflows. It should help pilots, researchers, builders, and operators evaluate aviation autonomy in a transparent and reproducible way.
+This repo focuses on the open evaluation edge: simulation, benchmarks, aircraft abstraction, safety evaluation, documentation, and contribution workflows. It should help pilots, researchers, builders, and operators evaluate aviation autonomy in a transparent and reproducible way.
 
-The closed layer stays closed: production flight cognition, AEWM, real flight data pipelines, certification work, and production autonomy deployment are not part of this repository.
+The production layer stays closed: production flight cognition, AEWM, real flight data pipelines, certification work, and production autonomy deployment are not part of this repository.
 
 ## Current Status
 
-This repository is currently the public hub for the project. It contains:
+This repository currently contains:
 
-- A project overview and contribution boundary.
+- Project overview and contribution boundary.
 - Community contribution guidelines.
 - Issue templates and labels for human-friendly triage.
 - A small framework example in `examples/`.
+- A starter Rig spec in `rig-spec/`.
+- A starter ASR/ATC benchmark task in `benchmarks/asr-atc/`.
 - Roadmap notes for future open repositories.
 
-The planned split into `flymind-rig-spec`, `flymind-scenarios`, `flymind-benchmark`, and `flymind-docs` is a roadmap, not a claim that those repositories already exist.
+The planned split into `flai-rig-spec`, `flai-scenarios`, `flai-benchmark`, and `flai-docs` is a roadmap, not a claim that those repositories already exist.
 
 ## Open Layer
 
 - Rig / vehicle-abstraction spec.
 - Fixed-wing autonomy scenarios.
-- Simulation-first benchmark.
+- Simulation-first benchmark tasks.
 - Safety evaluation tools.
 - Documentation and contribution guides.
 
 ## Closed Layer
 
-- Flymind Core.
+- Production flight cognition.
 - AEWM flight-data world model.
 - Real flight data pipeline.
 - Certification stack.
@@ -38,11 +40,11 @@ The planned split into `flymind-rig-spec`, `flymind-scenarios`, `flymind-benchma
 
 | Repository | Purpose | Status |
 | --- | --- | --- |
-| `flymind-ai` | Public project hub, manifesto, community files, early examples | Active |
-| `flymind-rig-spec` | Aircraft abstraction interface and reference rigs | Planned |
-| `flymind-scenarios` | Open autonomy scenario library | Planned |
-| `flymind-benchmark` | Fixed-wing autonomy evaluation tasks and submissions | Planned |
-| `flymind-docs` | Documentation site | Planned |
+| `flymind-ai` | Public AI-layer hub, community files, early examples, starter benchmark/spec code | Active |
+| `flai-rig-spec` | Aircraft abstraction interface and reference rigs | Planned |
+| `flai-scenarios` | Open autonomy scenario library | Planned |
+| `flai-benchmark` | Fixed-wing autonomy evaluation tasks and submissions | Planned |
+| `flai-docs` | Documentation site | Planned |
 
 ## For Developers
 
@@ -51,16 +53,25 @@ Start here:
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or PR.
 - Review [docs/ROADMAP.md](docs/ROADMAP.md) for the proposed repo split and milestones.
 - Review [docs/REFERENCE_RESOURCES.md](docs/REFERENCE_RESOURCES.md) for libraries and public resources that were checked before being referenced.
-- Run the sample:
+- Run the framework sample:
 
 ```bash
 python3 examples/framework_sample.py
 ```
 
-Expected output:
+- Run the ASR/ATC scorer sample:
 
-```text
-hold-course-after-disturbance: PASS
+```bash
+python3 benchmarks/asr-atc/score.py \
+  --pred benchmarks/asr-atc/sample/pred.json \
+  --ref benchmarks/asr-atc/sample/ref.json
+```
+
+- Validate the Cessna 182 rig after installing the rig-spec dev dependencies:
+
+```bash
+python3 -m pip install -r rig-spec/requirements.txt
+python3 rig-spec/validate.py rig-spec/rigs/cessna-182/rig.yaml
 ```
 
 ## Safety Boundary

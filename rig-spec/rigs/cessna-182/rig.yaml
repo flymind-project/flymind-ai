@@ -1,0 +1,82 @@
+# -----------------------------------------------------------------------------
+# FLAI Rig - Cessna 182 (reference example)
+#
+# This is the worked example contributors copy from. The numbers below are
+# PUBLICLY-DOCUMENTED, APPROXIMATE figures for a late-model 182T (G1000).
+# They differ between model years and serials - ALWAYS verify against the POH
+# and TCDS (3A13) for the specific aircraft before relying on them.
+#
+# Control-surface deflections in particular are approximate and should be
+# checked against the maintenance manual. We'd rather show an honest estimate
+# with a note than false precision.
+# -----------------------------------------------------------------------------
+
+spec_version: "0.1"
+
+# -- 1. Identity --------------------------------------------------------------
+id: cessna-182
+make: Cessna
+model: 182 Skylane
+variant: 182T G1000
+category: fixed-wing-single
+
+# -- 2. Frame -----------------------------------------------------------------
+frame: FLU
+
+# -- 3. Controls --------------------------------------------------------------
+controls:
+  aileron:
+    actuation: cable
+    deflection_deg: [-15, 20]      # approximate (down ~15 deg, up ~20 deg); verify vs maintenance manual
+    positive_sign: "positive = roll right (right aileron up, left aileron down)"
+  elevator:
+    actuation: cable
+    deflection_deg: [-20, 25]      # approximate (down ~20 deg, up ~25 deg); verify
+    positive_sign: "positive = nose up (trailing edge up)"
+  rudder:
+    actuation: cable
+    deflection_deg: [-24, 24]      # approximate (+-24 deg); verify
+    positive_sign: "positive = nose right (yaw right)"
+  throttle:
+    type: lever                    # carbureted/injected piston, manual lever
+    range: [0.0, 1.0]
+  flaps:
+    detents_deg: [0, 10, 20, 30]   # UP / 10 / 20 / FULL
+
+# -- 4. Envelope --------------------------------------------------------------
+# Approximate 182T figures - verify against POH/TCDS 3A13.
+envelope:
+  vs0_kias: 41                     # stall, full flaps (approx)
+  vs1_kias: 49                     # stall, clean (approx)
+  vno_kias: 140                    # top of green arc (approx)
+  vne_kias: 175                    # red line (approx)
+  va_kias: 110                     # maneuvering at max gross ~3100 lb (approx; weight-dependent)
+  service_ceiling_ft: 18100        # approx
+  max_gross_weight_lb: 3100        # approx (182T)
+  empty_weight_lb: 2050            # typical, equipment-dependent (approx)
+  useful_load_lb: 1050             # approx (max gross minus empty)
+  fuel_capacity_gal: 87            # usable, approx (182T)
+
+# -- 5. Instruments -----------------------------------------------------------
+instruments:
+  panel: glass
+  glass_system: "Garmin G1000 NXi"
+  gauges:
+    - { name: "airspeed",   kind: "tape" }            # on the PFD tape
+    - { name: "altimeter",  kind: "tape" }
+    - { name: "heading",    kind: "dial" }            # HSI
+    - { name: "tachometer", kind: "digital-readout" }
+    - { name: "fuel",       kind: "digital-readout" }
+
+# -- Sensors ------------------------------------------------------------------
+# Non-invasive carry-on node: a single cabin camera reading the panel.
+sensors:
+  - type: camera-eo
+    mount: "glareshield, centered, facing the PFD/MFD"
+    # extrinsics_flu: fill in once measured on a specific aircraft
+
+# -- Provenance ---------------------------------------------------------------
+sources:
+  - "Cessna 182T Pilot's Operating Handbook (figures used, not text - verify per serial/year)"
+  - "FAA Type Certificate Data Sheet 3A13 (Cessna 182 series)"
+notes: "All values approximate and model-year dependent; control-surface deflections especially should be verified against the maintenance manual. For advise-only/sim config."

@@ -1,0 +1,33 @@
+name: Smoke tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - dev
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run framework sample
+        run: python3 examples/framework_sample.py
+
+      - name: Run ASR/ATC scorer sample
+        run: |
+          python3 benchmarks/asr-atc/score.py \
+            --pred benchmarks/asr-atc/sample/pred.json \
+            --ref benchmarks/asr-atc/sample/ref.json
+
+      - name: Validate reference rig
+        run: |
+          python3 -m pip install -r rig-spec/requirements.txt
+          python3 rig-spec/validate.py rig-spec/rigs/cessna-182/rig.yaml

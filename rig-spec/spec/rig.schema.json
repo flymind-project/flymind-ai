@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://flai.vision/schema/rig-0.1.json",
+  "title": "FLAI Rig",
+  "description": "A Rig is the thin, vehicle-specific description of one airframe for FLAI simulation and evaluation workflows. Everything here is for advise-only decision support and simulation config; a Rig never commands an aircraft. All units are spelled out in the field names (e.g. _kias, _ft, _lb) to avoid unit confusion.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec_version", "id", "make", "model", "category", "frame", "controls", "envelope", "instruments"],
+  "properties": {
+    "spec_version": {
+      "title": "Spec version",
+      "description": "The Rig spec version this file targets. Keep it at 0.1 for now.",
+      "const": "0.1"
+    },
+    "id": {
+      "title": "Rig id",
+      "description": "Lowercase, hyphenated, globally unique. Use make-model[-variant].",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "examples": ["cessna-182", "cessna-206-cd300", "cessna-208b-caravan"]
+    },
+    "make": {
+      "title": "Manufacturer",
+      "type": "string",
+      "examples": ["Cessna"]
+    },
+    "model": {
+      "title": "Model",
+      "type": "string",
+      "examples": ["182 Skylane"]
+    },
+    "variant": {
+      "title": "Variant (optional)",
+      "description": "Engine/avionics variant if it matters, e.g. a diesel conversion.",
+      "type": "string",
+      "examples": ["182T G1000", "206 + CD-300 diesel"]
+    },
+    "category": {
+      "title": "Category",
+      "description": "Broad airframe class. Pick the closest.",
+      "type": "string",
+      "enum": ["fixed-wing-single", "fixed-wing-twin", "rotorcraft", "powered-lift", "other"]
+    },
+    "frame": {
+      "title": "Body coordinate frame",
+      "description": "FLU = Forward-Left-Up, measured from the pilot's seat: +X out the nose, +Y out the left wing, +Z up. All sensor mounts and control sign conventions use this frame. Keep it FLU for consistency across the project.",
+      "const": "FLU"
+    },
+    "controls": {
+      "title": "Primary flight controls",
+      "description": "How each control surface is actuated and how far it moves. Sign conventions are described per surface so a reader doesn't have to guess.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["aileron", "elevator", "rudder", "throttle"],
+      "properties": {
+        "aileron":  { "$ref": "#/$defs/surface" },
+        "elevator": { "$ref": "#/$defs/surface" },
+        "rudder":   { "$ref": "#/$defs/surface" },
+        "throttle": { "$ref": "#/$defs/throttle" },
+        "flaps":    { "$ref": "#/$defs/flaps" }
+      }
+    },
+    "sensors": {
+      "title": "Sensors (optional but recommended)",
+      "description": "What the node can see/measure on this airframe. For a non-invasive carry-on node this is mostly cabin cameras; for a deeper install it may include more. Extrinsics are where the sensor sits and how it points, in the FLU frame.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/sensor" }
+    },
+    "envelope": {
+      "title": "Performance envelope",
+      "description": "Key speeds and weights. Speeds are indicated airspeed in knots (KIAS). These feed advisory limits and sim config. ALWAYS verify against the POH/TCDS for the specific serial and year - values differ between variants.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vne_kias", "vs0_kias", "max_gross_weight_lb"],
+      "properties": {
+        "vs0_kias":            { "type": "number", "description": "Stall speed, landing configuration (flaps down).", "minimum": 0 },
+        "vs1_kias":            { "type": "number", "description": "Stall speed, clean configuration.", "minimum": 0 },
+        "vno_kias":            { "type": "number", "description": "Max structural cruising speed (top of the green arc).", "minimum": 0 },
+        "vne_kias":            { "type": "number", "description": "Never-exceed speed (red line).", "minimum": 0 },
+        "va_kias":             { "type": "number", "description": "Maneuvering speed (often weight-dependent; note the reference weight in a comment).", "minimum": 0 },
+        "service_ceiling_ft":  { "type": "number", "description": "Service ceiling, feet MSL.", "minimum": 0 },
+        "max_gross_weight_lb": { "type": "number", "description": "Maximum takeoff weight, pounds.", "minimum": 0 },
+        "empty_weight_lb":     { "type": "number", "description": "Typical empty weight, pounds (varies by equipment).", "minimum": 0 },
+        "useful_load_lb":      { "type": "number", "description": "Useful load, pounds (max gross minus empty).", "minimum": 0 },
+        "fuel_capacity_gal":   { "type": "number", "description": "Usable fuel, US gallons.", "minimum": 0 }
+      }
+    },
+    "instruments": {
+      "title": "Instrument panel",
+      "description": "What the panel looks like, so the vision layer knows whether it's reading round steam gauges or a glass display.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["panel"],
+      "properties": {
+        "panel": {
+          "title": "Panel type",
+          "type": "string",
+          "enum": ["six-pack", "glass", "mixed"],
+          "description": "six-pack = traditional round gauges; glass = an integrated display; mixed = both."
+        },
+        "glass_system": {
+          "title": "Glass system (if any)",
+          "type": "string",
+          "description": "Name the display if panel is glass or mixed.",
+          "examples": ["Garmin G1000 NXi"]
+        },
+        "gauges": {
+          "title": "Gauge inventory",
+          "description": "The instruments the node should expect to read. `kind` helps the reader and the model.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "kind"],
+            "properties": {
+              "name": { "type": "string", "examples": ["airspeed", "altimeter", "heading", "tachometer", "fuel"] },
+              "kind": { "type": "string", "enum": ["analog-round", "digital-readout", "tape", "dial"] }
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "title": "Sources",
+      "description": "Where the numbers came from (POH, TCDS, manufacturer spec page). Cite them so others can verify. Use the figures and write your own descriptions - don't paste copyrighted manual text.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "notes": {
+      "title": "Notes",
+      "description": "Anything a reader should know (e.g. 'control deflections approximate, verify against maintenance manual').",
+      "type": "string"
+    }
+  },
+
+  "$defs": {
+    "surface": {
+      "title": "Control surface",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actuation", "deflection_deg", "positive_sign"],
+      "properties": {
+        "actuation": {
+          "description": "How the surface is driven.",
+          "type": "string",
+          "enum": ["cable", "pushrod", "fly-by-wire", "servo-augmented", "other"]
+        },
+        "deflection_deg": {
+          "description": "Travel limits in degrees, [min, max]. For symmetric surfaces this is [-x, +x].",
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 2,
+          "maxItems": 2,
+          "examples": [[-20, 15], [-24, 24]]
+        },
+        "positive_sign": {
+          "description": "Plain-language meaning of a POSITIVE deflection, in the FLU frame, so nobody has to guess. E.g. 'positive = right aileron up (roll right)'.",
+          "type": "string"
+        }
+      }
+    },
+    "throttle": {
+      "title": "Throttle / power",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "range"],
+      "properties": {
+        "type": {
+          "description": "Manual lever, or a single-lever FADEC (common on diesels).",
+          "type": "string",
+          "enum": ["lever", "fadec-single-lever", "other"]
+        },
+        "range": {
+          "description": "Normalized power range [idle, full] = [0.0, 1.0].",
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 2,
+          "maxItems": 2,
+          "examples": [[0.0, 1.0]]
+        }
+      }
+    },
+    "flaps": {
+      "title": "Flaps",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["detents_deg"],
+      "properties": {
+        "detents_deg": {
+          "description": "Selectable flap positions in degrees, in order. First is usually 0 (up).",
+          "type": "array",
+          "items": { "type": "number" },
+          "examples": [[0, 10, 20, 30]]
+        }
+      }
+    },
+    "sensor": {
+      "title": "Sensor",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "mount"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "camera-eo", "camera-ir", "imu", "gnss", "rtk-gnss",
+            "radar-altimeter", "ads-b", "lidar", "pitot-static", "magnetometer", "other"
+          ],
+          "description": "camera-eo = normal (electro-optical) camera; camera-ir = thermal/infrared."
+        },
+        "mount": {
+          "description": "Where it sits in plain language (e.g. 'glareshield, facing the panel').",
+          "type": "string"
+        },
+        "extrinsics_flu": {
+          "description": "Optional. Position [x,y,z] in meters and orientation [roll,pitch,yaw] in degrees, in the FLU frame. Fill later if known; leave out if estimating.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "xyz_m":   { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+            "rpy_deg": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+# -----------------------------------------------------------------------------
+# FLAI Rig - TEMPLATE
+# Copy this file to  rigs/<your-rig-id>/rig.yaml  and fill in the blanks.
+# Read spec/SPEC.md first - it explains every field in plain language.
+# When done:  python validate.py rigs/<your-rig-id>/rig.yaml
+#
+# Units are in the field names so there's never any doubt:
+#   _kias = knots indicated airspeed   _ft = feet   _lb = pounds   _gal = US gallons
+# Frame is FLU (Forward-Left-Up) from the pilot's seat: +X nose, +Y left wing, +Z up.
+# -----------------------------------------------------------------------------
+
+spec_version: "0.1"
+
+# -- 1. Identity --------------------------------------------------------------
+id: ""                      # lowercase-hyphenated, e.g. "cessna-206-cd300"
+make: ""                    # e.g. "Cessna"
+model: ""                   # e.g. "206 Stationair"
+# variant: ""               # optional, e.g. "206 + CD-300 diesel"
+category: ""                # fixed-wing-single | fixed-wing-twin | rotorcraft | powered-lift | other
+
+# -- 2. Frame -----------------------------------------------------------------
+frame: FLU                  # leave as FLU
+
+# -- 3. Controls --------------------------------------------------------------
+controls:
+  aileron:
+    actuation: ""           # cable | pushrod | fly-by-wire | servo-augmented | other
+    deflection_deg: [0, 0]  # [min, max] degrees
+    positive_sign: ""       # plain English, e.g. "positive = roll right"
+  elevator:
+    actuation: ""
+    deflection_deg: [0, 0]
+    positive_sign: ""       # e.g. "positive = nose up"
+  rudder:
+    actuation: ""
+    deflection_deg: [0, 0]
+    positive_sign: ""       # e.g. "positive = nose right (yaw right)"
+  throttle:
+    type: ""                # lever | fadec-single-lever | other
+    range: [0.0, 1.0]       # normalized idle -> full
+  flaps:                    # optional - delete this block if not applicable
+    detents_deg: [0]        # e.g. [0, 10, 20, 30]
+
+# -- 4. Envelope --------------------------------------------------------------
+# Verify every number against the POH/TCDS for the specific serial/year.
+envelope:
+  vs0_kias: 0               # stall, landing config (flaps down)
+  vs1_kias: 0               # stall, clean
+  vno_kias: 0               # max structural cruising (top of green arc)
+  vne_kias: 0               # never-exceed (red line)        [REQUIRED]
+  va_kias: 0                # maneuvering (note ref weight in a comment)
+  service_ceiling_ft: 0
+  max_gross_weight_lb: 0    #                                 [REQUIRED]
+  empty_weight_lb: 0
+  useful_load_lb: 0
+  fuel_capacity_gal: 0
+
+# -- 5. Instruments -----------------------------------------------------------
+instruments:
+  panel: ""                 # six-pack | glass | mixed
+  # glass_system: ""        # name the display if glass/mixed, e.g. "Garmin G1000 NXi"
+  gauges:
+    - { name: "airspeed",  kind: "" }   # kind: analog-round | digital-readout | tape | dial
+    - { name: "altimeter", kind: "" }
+    - { name: "heading",   kind: "" }
+
+# -- Sensors (optional, recommended) ------------------------------------------
+# For a non-invasive carry-on node this is usually just cabin cameras.
+sensors:
+  - type: "camera-eo"       # camera-eo | camera-ir | imu | gnss | rtk-gnss | radar-altimeter | ads-b | lidar | pitot-static | magnetometer | other
+    mount: ""               # plain language, e.g. "glareshield, facing the panel"
+    # extrinsics_flu:       # optional, fill later if known
+    #   xyz_m: [0, 0, 0]
+    #   rpy_deg: [0, 0, 0]
+
+# -- Provenance ---------------------------------------------------------------
+sources:
+  - ""                      # where the numbers came from (POH / TCDS / spec page)
+# notes: ""                 # anything a reader should know

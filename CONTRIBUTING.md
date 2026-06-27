@@ -1,8 +1,8 @@
-# Contributing to Flymind AI
+# Contributing to FLAI
 
-Thanks for helping build Flymind's open fixed-wing autonomy infrastructure.
+Thanks for helping build FLAI's open fixed-wing autonomy infrastructure.
 
-The project follows one boundary: open the evaluation edge, keep the production core closed. Public contributions should improve simulation, benchmarking, aircraft abstraction, documentation, and safety evaluation. They should not expose or imply access to production flight cognition, AEWM, proprietary flight data, or certification assets.
+The `flymind-ai` repository is the public AI-layer workspace. Public contributions should improve simulation, benchmarking, aircraft abstraction, documentation, and safety evaluation. They should not expose or imply access to production flight cognition, AEWM, proprietary flight data, or certification assets.
 
 ## What You Can Contribute
 
@@ -18,7 +18,7 @@ The project follows one boundary: open the evaluation edge, keep the production 
 
 PRs or issues will be closed if they include or request:
 
-- Production flight-cognition Core code.
+- Production flight-cognition code.
 - AEWM training code, model weights, or internal architecture details.
 - Proprietary or operational flight data, including cockpit audio/video, QAR/FOQA logs, real pilot decision labels, or private operator data.
 - Anything that commands an aircraft or presents this repository as certified navigation or flight-control software.

@@ -16,6 +16,10 @@ These package or project names were checked before being referenced:
 | `mkdocs` | Python / PyPI | Static documentation site |
 | `github-label-sync` | npm | Applying labels from `.github/labels.yml` |
 | `crazy-max/ghaction-github-labeler` | GitHub Action | Alternative label sync action |
+| `actions/checkout` | GitHub Action | CI repository checkout |
+| `actions/setup-python` | GitHub Action | CI Python runtime setup |
+
+Current code in `benchmarks/asr-atc/score.py` uses only the Python standard library. Current rig validation uses `pyyaml` and `jsonschema`, listed in `rig-spec/requirements.txt`.
 
 ## Public Data and Research References To Check Per Task
 

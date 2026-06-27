@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Read the contribution guide
-    url: https://github.com/flymind-project/flymind-ai/blob/main/CONTRIBUTING.md
+    url: https://github.com/flymind-project/flymind-ai/blob/dev/CONTRIBUTING.md
     about: Start here for project boundaries, safety rules, and contribution standards.
   - name: Read the roadmap
-    url: https://github.com/flymind-project/flymind-ai/blob/main/docs/ROADMAP.md
+    url: https://github.com/flymind-project/flymind-ai/blob/dev/docs/ROADMAP.md
     about: See what exists today and what is planned.

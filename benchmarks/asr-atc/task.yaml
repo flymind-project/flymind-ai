@@ -1,0 +1,53 @@
+# FLAI benchmark task - asr-atc
+#
+# Starter task: listen to an Air Traffic Control audio clip and produce:
+# (1) a transcript, and (2) structured intent: callsign, command, and value.
+#
+# This file describes the task shape. It is not yet an official leaderboard
+# split. Only public, openly licensed audio should be used for future splits.
+# Submissions are results, not raw data.
+
+task: asr-atc
+version: "0.1"
+summary: "Transcribe ATC audio and extract callsign / command / value."
+
+io:
+  input: "Short ATC audio clip."
+  output:
+    text: "Best transcript of the clip."
+    entities:
+      callsign: "List of aircraft or station callsigns heard."
+      command: "List of instructions issued."
+      value: "List of parameters such as runway, heading, altitude, frequency, or wind."
+
+candidate_datasets:
+  - name: atco2-test-subset
+    note: "Candidate public/test material. Verify license and access terms before use."
+  - name: uwb-atcc
+    note: "Candidate ATC corpus. Verify license and access terms before use."
+
+splits:
+  sample: "Tiny JSON-only sample in sample/ for scorer smoke tests."
+  dev: "Planned public development split."
+  test: "Planned held-out public split."
+
+metrics:
+  - name: wer
+    description: "Word Error Rate on the transcript. Lower is better."
+    primary: true
+  - name: callsign_f1
+    description: "F1 of extracted callsigns vs gold."
+  - name: command_f1
+    description: "F1 of extracted commands vs gold."
+  - name: value_f1
+    description: "F1 of extracted values vs gold."
+  - name: entity_micro_f1
+    description: "Micro-averaged F1 across all entity types."
+
+submission:
+  format: "json"
+  schema: "list of {id, text, entities:{callsign[], command[], value[]}}"
+  rules:
+    - "Results only; never include audio or raw dataset files."
+    - "Include a model card with model, preprocessing, hardware, versions, seeds, and reproduction command."
+    - "Document data licenses before submitting benchmark results."
